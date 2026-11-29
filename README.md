@@ -50,8 +50,14 @@ Open http://127.0.0.1:3000. For development, run npm start and npm run dev in se
 
 Task endpoints require a Bearer token. Task fields: title, description, due, status, priority (High, Medium, Low).
 
+## Automated checks
+
+Run `npm test` with local MongoDB running. Tests use a randomly named temporary database and remove it afterward; they do not use the application database. Optional `TEST_MONGODB_URI` should point to a dedicated test MongoDB instance.
+
+The integration suite checks authentication, invalid credentials, task creation/editing/deletion, priority validation and account isolation. GitHub Actions builds the frontend and runs the suite against MongoDB 8 on pushes and pull requests.
+
 ## Project status
 
-AI-assisted portfolio MVP. The original MVP was opened locally; the latest UI and priority/calendar additions still require local build and smoke testing. No public deployment, team collaboration or comprehensive automated tests yet. Production use requires security hardening, including authentication rate limits and review of token storage. Use fictional data for demos.
+AI-assisted portfolio MVP. The original MVP was opened locally; the latest UI and priority/calendar additions still require local build and smoke testing. No public deployment or team collaboration yet. API integration tests and CI are configured; browser end-to-end tests and full security review are still pending. Production use requires security hardening, including authentication rate limits and review of token storage. Use fictional data for demos.
 
 See PROJECT.md for original setup notes.
