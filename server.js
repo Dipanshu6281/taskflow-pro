@@ -9,7 +9,7 @@ app.use(express.json({limit:'32kb'}));
 const secret=process.env.JWT_SECRET;
 if(!secret || secret.length<32) throw new Error('Set JWT_SECRET (32+ characters)');
 const User=mongoose.model('User',new mongoose.Schema({email:{type:String,unique:true,required:true},password:String}));
-const Task=mongoose.model('Task',new mongoose.Schema({owner:{type:mongoose.Schema.Types.ObjectId,required:true,index:true},title:{type:String,required:true,maxlength:120},description:{type:String,maxlength:1000},status:{type:String,enum:['Todo','In progress','Done'],default:'Todo'},due:String},{timestamps:true}));
+const Task=mongoose.model('Task',new mongoose.Schema({owner:{type:mongoose.Schema.Types.ObjectId,required:true,index:true},title:{type:String,required:true,maxlength:120},description:{type:String,maxlength:1000},status:{type:String,enum:['Todo','In progress','Done'],default:'Todo'},due:String,priority:{type:String,enum:['High','Medium','Low'],default:'Medium'}},{timestamps:true}));
 const wrap=fn=>(req,res,next)=>Promise.resolve(fn(req,res,next)).catch(next);
 app.post('/api/auth/:mode',wrap(async(req,res)=>{
  const {email,password}=req.body;
@@ -21,7 +21,7 @@ app.post('/api/auth/:mode',wrap(async(req,res)=>{
 }));
 app.use('/api',(req,res,next)=>{try{req.owner=jwt.verify(req.headers.authorization?.split(' ')[1],secret,{algorithms:['HS256']}).sub;next();}catch{res.status(401).json({error:'Sign in required'});}});
 app.get('/api/tasks',wrap(async(req,res)=>res.json(await Task.find({owner:req.owner}).sort('-createdAt'))));
-const fields=b=>Object.fromEntries(['title','description','status','due'].filter(k=>typeof b[k]==='string').map(k=>[k,b[k]]));
+const fields=b=>Object.fromEntries(['title','description','status','due','priority'].filter(k=>typeof b[k]==='string').map(k=>[k,b[k]]));
 app.post('/api/tasks',wrap(async(req,res)=>res.status(201).json(await Task.create({...fields(req.body),owner:req.owner}))));
 app.patch('/api/tasks/:id',wrap(async(req,res)=>{const t=await Task.findOneAndUpdate({_id:req.params.id,owner:req.owner},{$set:fields(req.body)},{new:true,runValidators:true});res.status(t?200:404).json(t||{error:'Not found'});}));
 app.delete('/api/tasks/:id',wrap(async(req,res)=>{const t=await Task.findOneAndDelete({_id:req.params.id,owner:req.owner});res.status(t?200:404).json(t?{ok:true}:{error:'Not found'});}));
