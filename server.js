@@ -28,4 +28,6 @@ app.delete('/api/tasks/:id',wrap(async(req,res)=>{const t=await Task.findOneAndD
 app.use('/api',(req,res)=>res.status(404).json({error:'Not found'}));
 app.use(express.static('dist'));app.get('*',(req,res)=>res.sendFile(path.resolve('dist/index.html')));
 app.use((err,req,res,next)=>res.status(err.name==='ValidationError'||err.name==='CastError'?400:err.code===11000?409:500).json({error:'Request could not be completed'}));
-await mongoose.connect(process.env.MONGODB_URI);app.listen(process.env.PORT||3000,()=>console.log('TaskFlow ready'));
+await mongoose.connect(process.env.MONGODB_URI, process.env.MONGODB_DB_NAME ? {dbName:process.env.MONGODB_DB_NAME} : {});
+const listener=app.listen(Number(process.env.PORT ?? 3000),()=>console.log('TaskFlow ready on port '+listener.address().port));
+
