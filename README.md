@@ -1,1 +1,55 @@
-# taskflow-pro
+# TaskFlow Pro
+
+> A calmer way to manage personal projects and tasks.
+
+An Apple-inspired, responsive MERN-stack portfolio application with a minimal workspace, personal Kanban board and completion analytics.
+
+## Features
+
+- Account registration and sign-in with JWT authentication and bcrypt password hashing
+- User-scoped task creation, editing, deletion and deadlines
+- Drag-and-drop Kanban board and list view
+- Search across task titles and descriptions
+- Live task counts and completion percentage
+- Responsive UI and persistent light/dark appearance
+
+## Stack
+
+React · JavaScript · Vite · Node.js · Express · MongoDB · Mongoose · CSS
+
+## Local setup
+
+Requirements: Node.js 20+ and a running MongoDB instance.
+
+```bash
+npm install
+cp .env.example .env
+```
+
+Set a unique JWT_SECRET of at least 32 characters in .env. Configure MONGODB_URI if needed. Never commit .env.
+
+```bash
+npm run build
+npm start
+```
+
+Open http://127.0.0.1:3000. For development, run npm start and npm run dev in separate terminals.
+
+## API
+
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| POST | /api/auth/register | Create account |
+| POST | /api/auth/login | Authenticate |
+| GET | /api/tasks | List personal tasks |
+| POST | /api/tasks | Create task |
+| PATCH | /api/tasks/:id | Edit task |
+| DELETE | /api/tasks/:id | Delete task |
+
+Task endpoints require a Bearer token. Task fields: title, description, due, status.
+
+## Project status
+
+AI-assisted portfolio MVP. The redesigned UI requires local build and smoke testing. No public deployment, team collaboration or comprehensive automated tests yet. Production use requires security hardening, including authentication rate limits and review of token storage. Use fictional data for demos.
+
+See PROJECT.md for original setup notes.
