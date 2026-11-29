@@ -11,6 +11,8 @@ An Apple-inspired, responsive MERN-stack portfolio application with a minimal wo
 - Drag-and-drop Kanban board and list view
 - Search across task titles and descriptions
 - Live task counts and completion percentage
+- Persistent task priorities and priority filtering
+- Monthly deadline calendar and task analytics, including overdue counts
 - Responsive UI and persistent light/dark appearance
 
 ## Stack
@@ -46,10 +48,10 @@ Open http://127.0.0.1:3000. For development, run npm start and npm run dev in se
 | PATCH | /api/tasks/:id | Edit task |
 | DELETE | /api/tasks/:id | Delete task |
 
-Task endpoints require a Bearer token. Task fields: title, description, due, status.
+Task endpoints require a Bearer token. Task fields: title, description, due, status, priority (High, Medium, Low).
 
 ## Project status
 
-AI-assisted portfolio MVP. The redesigned UI requires local build and smoke testing. No public deployment, team collaboration or comprehensive automated tests yet. Production use requires security hardening, including authentication rate limits and review of token storage. Use fictional data for demos.
+AI-assisted portfolio MVP. The original MVP was opened locally; the latest UI and priority/calendar additions still require local build and smoke testing. No public deployment, team collaboration or comprehensive automated tests yet. Production use requires security hardening, including authentication rate limits and review of token storage. Use fictional data for demos.
 
 See PROJECT.md for original setup notes.
